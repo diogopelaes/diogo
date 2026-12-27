@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0B0C0E">
+  <title>Relógio — Prof. Diogo Pelaes</title>
+  <link rel="icon" type="image/svg+xml" href="../img/favicon.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../css/base.css">
+  <link rel="stylesheet" href="../css/relogio.css">
+</head>
+<body>
+  <a class="voltar" href="../index.html" aria-label="Voltar ao início"><i data-lucide="arrow-left" aria-hidden="true"></i>Início</a>
+
+  <div class="controles" role="toolbar" aria-label="Controles do relógio">
+    <button id="menos" type="button" title="Diminuir fonte" aria-label="Diminuir fonte"><i data-lucide="a-arrow-down" aria-hidden="true"></i></button>
+    <button id="mais" type="button" title="Aumentar fonte" aria-label="Aumentar fonte"><i data-lucide="a-arrow-up" aria-hidden="true"></i></button>
+    <button id="tela-cheia" type="button" title="Alternar tela cheia" aria-label="Alternar tela cheia"><i data-lucide="maximize" aria-hidden="true"></i></button>
+  </div>
+
+  <main class="palco">
+    <div class="painel">
+      <div class="hora" id="hora" role="timer" aria-live="off">--:--<span class="seg">--</span></div>
+      <div class="data" id="data">Sincronizando…</div>
+    </div>
+    <div class="fundo" id="fundo" aria-hidden="true"></div>
+  </main>
+
+  <div class="status" id="status"><i></i><span>Sincronizando…</span></div>
+
+  <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+  <script src="../js/relogio-hora.js"></script>
+  <script src="../js/relogio-fundo.js"></script>
+  <script src="../js/relogio-controles.js"></script>
+  <script src="../js/relogio.js"></script>
+</body>
+</html>

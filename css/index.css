@@ -1,0 +1,56 @@
+/* Página inicial — minimalista e mobile-first */
+.container { width: min(560px, 100% - 32px); margin-inline: auto; }
+
+.topo { padding: 48px 0 28px; text-align: center; }
+.topo h1 {
+  font-size: clamp(2.2rem, 10vw, 3.2rem); line-height: 1.1;
+  background: linear-gradient(90deg, var(--accent-primary), #FFB36B);
+  -webkit-background-clip: text; background-clip: text; color: transparent;
+}
+.topo p { margin: 8px 0 0; color: var(--text-secondary); font-size: 1.05rem; font-weight: 500; }
+
+.grade { display: grid; gap: 14px; padding-bottom: 40px; }
+
+.card {
+  background: var(--bg-surface); border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg); padding: 18px; display: flex; flex-direction: column; gap: 14px;
+  transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+.card:hover { border-color: var(--border-accent); box-shadow: 0 12px 40px var(--accent-glow); }
+.card h2 { font-size: 1.25rem; display: flex; align-items: center; gap: 10px; }
+
+.series { display: grid; grid-template-columns: repeat(auto-fit, minmax(110px, 1fr)); gap: 8px; }
+.btn {
+  min-height: 48px; padding: 0 10px; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  border-radius: var(--radius-md); border: 1px solid var(--border-subtle);
+  background: var(--bg-elevated); font-weight: 600; font-size: .95rem;
+  transition: all var(--transition-fast);
+}
+.btn:hover { border-color: var(--border-accent); background: var(--accent-glow); }
+.btn[aria-pressed="true"] { background: var(--accent-primary); border-color: var(--accent-primary); color: #111; }
+.ferramentas { display: grid; gap: 8px; }
+.btn-ferramenta { justify-content: space-between; padding: 0 16px; width: 100%; }
+.btn-ferramenta .rot { display: inline-flex; align-items: center; gap: 10px; }
+.btn-ferramenta .seta { color: var(--accent-primary); transition: transform var(--transition-fast); }
+.btn-ferramenta:hover .seta { transform: translateX(4px); }
+
+.arquivos { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; max-height: 50vh; overflow-y: auto; }
+.arquivos:empty { display: none; }
+.arquivos a {
+  display: flex; align-items: center; gap: 12px; min-height: 48px; padding: 8px 12px;
+  border-radius: var(--radius-md); background: var(--bg-elevated);
+  border: 1px solid transparent; font-size: .92rem; transition: all var(--transition-fast);
+  animation: entrar .3s both;
+}
+.arquivos a:hover { border-color: var(--border-accent); background: var(--accent-glow); }
+.arquivos .nome { overflow-wrap: anywhere; }
+.vazio { color: var(--text-muted); font-size: .9rem; padding: 6px 2px; }
+@keyframes entrar { from { opacity: 0; transform: translateY(6px); } }
+
+/* Ícones Lucide */
+.lucide { width: 20px; height: 20px; flex: none; stroke-width: 2; }
+.card h2 .lucide, .btn-ferramenta .rot .lucide, .arquivos .lucide { color: var(--accent-primary); }
+.card h2 .lucide { width: 24px; height: 24px; }
+
+
+.arquivos .ext { margin-left: auto; flex: none; font-size: .7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: .04em; }
