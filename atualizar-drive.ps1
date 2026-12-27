@@ -1,6 +1,6 @@
 # Gera js/arquivos.json a partir da pasta pública do Google Drive (sem API e sem chave).
 # Estrutura esperada: pastas principais -> subpastas -> arquivos.
-# Uso: .\atualizar-drive.ps1   (depois publique o js/arquivos.json no GitHub)
+# Uso: .\atualizar-drive.ps1   (gera o JSON e faz commit + push somente dele, sem perguntar nada)
 $ErrorActionPreference = 'Stop'
 $PastaRaiz = '1v49uuV6QQ6FwDaeGJteNiSJul7sp7wti'
 $raiz = $PSScriptRoot
@@ -42,7 +42,27 @@ foreach ($p in Ordenar (Ler-Pasta $PastaRaiz | Where-Object pasta)) {
     $pastas += [ordered]@{ nome = $p.nome; subpastas = $subs }
 }
 
-$saida = [ordered]@{ atualizado = (Get-Date).ToString('s'); pastas = $pastas }
+$saida = [ordered]@{ pastas = $pastas }
 $json = $saida | ConvertTo-Json -Depth 6
 [System.IO.File]::WriteAllText((Join-Path $raiz 'js\arquivos.json'), $json, (New-Object System.Text.UTF8Encoding $false))
 Write-Host "js/arquivos.json atualizado." -ForegroundColor Green
+
+# ---- Commit e push apenas do js/arquivos.json (não interativo) ----
+$env:GIT_TERMINAL_PROMPT = '0'
+Push-Location $raiz
+try {
+    git add -- js/arquivos.json
+    git diff --cached --quiet -- js/arquivos.json
+    if ($LASTEXITCODE -eq 0) {
+        Write-Host 'Sem mudanças no Drive. Nada para enviar.' -ForegroundColor Yellow
+    } else {
+        git commit --only -m 'Atualiza lista de arquivos do Drive' -- js/arquivos.json | Out-Null
+        git push 2>&1 | Out-Null
+        if ($LASTEXITCODE -ne 0) {
+            git pull --rebase --autostash 2>&1 | Out-Null
+            git push 2>&1 | Out-Null
+        }
+        if ($LASTEXITCODE -eq 0) { Write-Host 'Commit e push de js/arquivos.json concluídos.' -ForegroundColor Green }
+        else { Write-Host 'Commit feito, mas o push falhou. Verifique sua conexão/credenciais.' -ForegroundColor Red; exit 1 }
+    }
+} finally { Pop-Location }

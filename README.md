@@ -14,7 +14,7 @@ Site estático simples e moderno para disponibilizar aulas, listas de exercício
 ├── js/                                  # Scripts JavaScript e arquivos.json (gerado)
 ├── relogio/
 │   └── img/                             # Imagens 01.png a 18.png do relógio
-├── atualizar-drive.ps1                  # Gera js/arquivos.json a partir do Drive
+├── atualizar-drive.ps1 / .sh            # Gera js/arquivos.json a partir do Drive e envia ao GitHub
 ├── CNAME                                # Domínio customizado (GitHub Pages)
 ├── GEMINI.md                            # Contexto principal para o agente de IA
 └── README.md                            # Documentação do projeto
@@ -32,13 +32,16 @@ O conteúdo vem de uma **pasta pública do Google Drive** (ID em `atualizar-driv
 > Estrutura esperada no Drive: pastas principais → subpastas → apenas arquivos. Ordenação natural (`Lista 2` antes de `Lista 10`).
 
 ### Atualizar a lista de arquivos
-Sempre que mudar algo no Drive, rode no PowerShell, na raiz do projeto:
+Sempre que mudar algo no Drive, rode na raiz do projeto:
 
 ```powershell
-.\atualizar-drive.ps1
+.\atualizar-drive.ps1     # Windows (PowerShell)
+```
+```bash
+./atualizar-drive.sh      # Linux/macOS/Git Bash (precisa de curl e perl)
 ```
 
-Depois faça commit e push do arquivo `js/arquivos.json` (GitHub Pages publica sozinho). Arquivos novos do Drive só aparecem no site após essa atualização.
+O script gera `js/arquivos.json` e faz **commit e push somente desse arquivo**, sem perguntar nada (se não houve mudança, não envia nada). O GitHub Pages publica sozinho em seguida. É preciso ter o `git` já autenticado na máquina.
 
 ## Tecnologias de Interface
 
