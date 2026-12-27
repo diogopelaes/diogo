@@ -88,6 +88,14 @@
         "ext":  ".pdf"
     },
     {
+        "name":  "Av_1Y_4Bim_2026",
+        "fullName":  "Av_1Y_4Bim_2026.pdf",
+        "path":  "listas/1serie/Av_1Y_4Bim_2026.pdf",
+        "category":  "listas",
+        "series":  "1serie",
+        "ext":  ".pdf"
+    },
+    {
         "name":  "lista_1Y_4Bim2026",
         "fullName":  "lista_1Y_4Bim2026.pdf",
         "path":  "listas/1serie/lista_1Y_4Bim2026.pdf",
@@ -99,6 +107,14 @@
         "name":  "Apresentação de Questões - 2ª Série - 4º Bim",
         "fullName":  "Apresentação de Questões - 2ª Série - 4º Bim.pdf",
         "path":  "listas/2serie/Apresentação de Questões - 2ª Série - 4º Bim.pdf",
+        "category":  "listas",
+        "series":  "2serie",
+        "ext":  ".pdf"
+    },
+    {
+        "name":  "Av_2W_4Bim_2026",
+        "fullName":  "Av_2W_4Bim_2026.pdf",
+        "path":  "listas/2serie/Av_2W_4Bim_2026.pdf",
         "category":  "listas",
         "series":  "2serie",
         "ext":  ".pdf"
