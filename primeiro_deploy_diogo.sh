@@ -5,8 +5,8 @@
 #   - Caddyfile já atualizado
 #   - /etc/systemd/system/diogo-drive.service já criado
 #
-# Uso no VPS:
-#   chmod +x primeiro_deploy_diogo.sh && ./primeiro_deploy_diogo.sh
+# Local no VPS: /var/www/primeiro_deploy_diogo.sh
+# Uso no VPS: chmod +x /var/www/primeiro_deploy_diogo.sh && /var/www/primeiro_deploy_diogo.sh && rm /var/www/primeiro_deploy_diogo.sh
 set -euo pipefail
 
 APP_DIR="/var/www/diogo"
