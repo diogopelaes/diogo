@@ -1,7 +1,6 @@
 #!/usr/bin/env bash
 # Deploy padrão de diogo.mat.br no VPS.
-# Uso no VPS:
-#   /var/www/diogo/deploy.sh
+# Uso no VPS: chmod +x /var/www/diogo/deploy.sh && /var/www/diogo/deploy.sh
 set -euo pipefail
 
 APP_DIR="/var/www/diogo"
