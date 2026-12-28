@@ -1,4 +1,4 @@
-/* Lê o manifesto js/arquivos.json (gerado por atualizar-drive.ps1) e fornece utilitários. */
+/* Lê o manifesto js/arquivos.json (atualizado automaticamente por servidor_drive.py) e fornece utilitários. */
 (function (global) {
   'use strict';
 

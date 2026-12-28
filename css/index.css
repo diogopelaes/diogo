@@ -54,3 +54,36 @@
 
 
 .arquivos .ext { margin-left: auto; flex: none; font-size: .7rem; font-weight: 700; text-transform: uppercase; color: var(--text-muted); letter-spacing: .04em; }
+
+/* Animação de carregamento */
+.card-dinamico { animation: entrar .28s both; }
+.card-carregando:hover { border-color: var(--border-subtle); box-shadow: none; }
+.carregando-cabecalho,
+.carregando-lista {
+  display: flex; align-items: center; gap: 10px;
+  color: var(--text-secondary); font-size: .95rem; font-weight: 600;
+}
+.carregando-lista { justify-content: center; padding: 14px 12px; }
+.carregando-cabecalho .lucide,
+.carregando-lista .lucide { color: var(--accent-primary); }
+.girar { animation: girar .9s linear infinite; }
+
+.esqueleto,
+.esqueleto-item {
+  display: block; height: 48px; border-radius: var(--radius-md);
+  border: 1px solid var(--border-subtle);
+  background: linear-gradient(
+    110deg,
+    var(--bg-elevated) 25%,
+    rgba(255, 107, 0, 0.14) 50%,
+    var(--bg-elevated) 75%
+  );
+  background-size: 200% 100%;
+  animation: brilho 1.4s ease-in-out infinite;
+}
+
+@keyframes girar { to { transform: rotate(360deg); } }
+@keyframes brilho {
+  0% { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}

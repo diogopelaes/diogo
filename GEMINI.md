@@ -38,5 +38,5 @@ Layout limpo, responsivo (mobile-first) e direto ao ponto, contendo **3 cards pr
 - **Fontes**: **Google Fonts** — Plus Jakarta Sans (site) e Space Grotesk (números do relógio), definidas em `--fonte` e `--fonte-numeros` em `css/base.css`.
 
 ## Conteúdo via Google Drive (substitui a pasta docs/)
-- Pasta pública raiz: `https://drive.google.com/drive/folders/1v49uuV6QQ6FwDaeGJteNiSJul7sp7wti`. **Sem API/chave**: `atualizar-drive.ps1` lê as pastas e gera `js/arquivos.json`; `js/drive.js` e `js/index.js` montam a interface a partir dele.
+- Pasta pública raiz: `https://drive.google.com/drive/folders/1v49uuV6QQ6FwDaeGJteNiSJul7sp7wti`. **Sem API/chave**: `servidor_drive.py` (rodando via `systemd` na porta `9007`, atrás do Caddy em `/js/arquivos.json`) lê as pastas em paralelo com cache curto (30s) e fallback em disco (`js/arquivos.json`); `js/drive.js` e `js/index.js` montam a interface a partir dele.
 - Pasta principal = card; subpasta = botão; arquivos = links com ícone Lucide por extensão. Nomes vêm do Drive. A pasta `docs/` foi removida.

@@ -21,8 +21,28 @@
   }
   const aviso = (texto) => el('p', 'vazio', texto);
 
+  function montarCarregando() {
+    const card = el('section', 'card card-carregando');
+    card.setAttribute('role', 'status');
+    card.setAttribute('aria-live', 'polite');
+
+    const cabecalho = el('div', 'carregando-cabecalho');
+    const spinner = icone('loader-2');
+    spinner.classList.add('girar');
+    cabecalho.append(spinner, el('span', null, 'Atualizando materiais…'));
+
+    const botoes = el('div', 'series');
+    botoes.setAttribute('aria-hidden', 'true');
+    for (let i = 0; i < 3; i += 1) {
+      botoes.appendChild(el('span', 'esqueleto'));
+    }
+
+    card.append(cabecalho, botoes);
+    return card;
+  }
+
   function montarCard(pasta) {
-    const card = el('section', 'card');
+    const card = el('section', 'card card-dinamico');
     const titulo = el('h2');
     titulo.appendChild(icone('folder-open'));
     titulo.appendChild(document.createTextNode(pasta.nome));
@@ -40,11 +60,17 @@
   }
 
   async function iniciar() {
+    const carregando = montarCarregando();
+    grade.insertBefore(carregando, ancora);
+    icones();
+
     try {
       const dados = await Drive.carregar();
+      carregando.remove();
       dados.pastas.forEach(montarCard);
     } catch (e) {
-      const card = el('section', 'card');
+      carregando.remove();
+      const card = el('section', 'card card-dinamico');
       card.appendChild(aviso('Não foi possível carregar os materiais.'));
       grade.insertBefore(card, ancora);
     }

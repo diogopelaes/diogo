@@ -1,0 +1,25 @@
+# Portal de Matemática (diogo.mat.br)
+diogo.mat.br, www.diogo.mat.br {
+    encode zstd gzip
+
+    # Atualiza e serve o manifesto do Google Drive automaticamente (cache curto de 30s)
+    handle /js/arquivos.json {
+        reverse_proxy localhost:9007 {
+            header_down Cache-Control "no-store, no-cache, must-revalidate"
+        }
+    }
+
+    # Bloqueia acesso público a arquivos internos do servidor/repositório
+    @interno path /servidor_drive.py /deploy/* /.git/* /.agents/* /GEMINI.md /README.md
+    respond @interno 404
+
+    # Arquivos estáticos do site
+    handle {
+        root * /var/www/diogo
+        file_server
+    }
+
+    log {
+        output file /var/log/caddy/diogo.access.log
+    }
+}

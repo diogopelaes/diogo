@@ -10,38 +10,31 @@ Site estático simples e moderno para disponibilizar aulas, listas de exercício
 │   └── rules/
 │       └── style-guide-dark-orange.md   # Guia visual (tema escuro + laranja)
 ├── css/                                 # Folhas de estilo
+├── deploy/
+│   ├── Caddyfile.diogo                  # Bloco de configuração para o Caddy
+│   └── diogo-drive.service              # Unit systemd do sincronizador
 ├── img/                                 # Imagens gerais do site
-├── js/                                  # Scripts JavaScript e arquivos.json (gerado)
+├── js/                                  # Scripts JavaScript e arquivos.json (cache em disco)
 ├── relogio/
 │   └── img/                             # Imagens 01.png a 18.png do relógio
-├── atualizar-drive.ps1 / .sh            # Gera js/arquivos.json a partir do Drive e envia ao GitHub
-├── CNAME                                # Domínio customizado (GitHub Pages)
+├── servidor_drive.py                    # Micro-serviço Python que atualiza js/arquivos.json sob demanda
 ├── GEMINI.md                            # Contexto principal para o agente de IA
 └── README.md                            # Documentação do projeto
 ```
 
 ## Funcionalidades Principais
 
-O conteúdo vem de uma **pasta pública do Google Drive** (ID em `atualizar-drive.ps1`), **sem API e sem chave**. Um script lê a pasta e gera `js/arquivos.json`, que o site carrega:
+O conteúdo vem de uma **pasta pública do Google Drive** (ID em `servidor_drive.py`), **sem API e sem chave**. O micro-serviço `servidor_drive.py` lê a pasta em paralelo, mantém cache curto (30s) com fallback em disco (`js/arquivos.json`) e responde diretamente em `/js/arquivos.json` via Caddy:
 
 - **Pasta principal** → vira um **card** na página inicial (ex.: Aulas, Listas), com o mesmo nome do Drive.
 - **Subpasta** → vira um **botão** dentro do card; ao clicar, abre a página `arquivos.html` com a lista de arquivos.
 - **Arquivos** → links para o Drive, com ícone Lucide conforme a extensão (pdf, docx, xlsx, pptx, imagens, vídeo, etc.).
-- **Ferramentas** (card fixo): **Relógio** (`relogio/`) e **Sorteio Pokémon** ([avalix.diogo.mat.br/sorteio](https://avalix.diogo.mat.br/sorteio/)).
+- **Ferramentas** (card fixo): **Relógio** (`relogio/`), **Sorteio Pokémon** ([avalix.diogo.mat.br/sorteio](https://avalix.diogo.mat.br/sorteio/)) e **Acervo** ([acervo.diogo.mat.br](https://acervo.diogo.mat.br/)).
 
 > Estrutura esperada no Drive: pastas principais → subpastas → apenas arquivos. Ordenação natural (`Lista 2` antes de `Lista 10`).
 
-### Atualizar a lista de arquivos
-Sempre que mudar algo no Drive, rode na raiz do projeto:
-
-```powershell
-.\atualizar-drive.ps1     # Windows (PowerShell)
-```
-```bash
-./atualizar-drive.sh      # Linux/macOS/Git Bash (precisa de curl e perl)
-```
-
-O script gera `js/arquivos.json` e faz **commit e push somente desse arquivo**, sem perguntar nada (se não houve mudança, não envia nada). O GitHub Pages publica sozinho em seguida. É preciso ter o `git` já autenticado na máquina.
+### Atualização automática (VPS + Caddy + systemd)
+Sempre que alguém acessa o site e o cache de 30s expirou, o Caddy encaminha `/js/arquivos.json` para `servidor_drive.py` (porta `9007`), que sincroniza a pasta do Google Drive em paralelo, atualiza `js/arquivos.json` em disco e devolve a lista atualizada. Para forçar atualização imediata sem aguardar o TTL, acesse `/js/arquivos.json?atualizar=1`.
 
 ## Tecnologias de Interface
 
@@ -53,4 +46,4 @@ O script gera `js/arquivos.json` e faz **commit e push somente desse arquivo**, 
 - **Hora certa (relógio)**: sincronizada via API pública de São Paulo (`timeapi.io`, com reserva na Cloudflare). Ver `js/relogio-hora.js`.
 ## Publicação
 
-Projeto estático (HTML, CSS e JavaScript puro), hospedado via **GitHub Pages** com domínio próprio configurado no arquivo `CNAME`.
+Hospedado em VPS Linux (`/var/www/diogo`) com **Caddy** servindo os arquivos estáticos e fazendo proxy reverso de `/js/arquivos.json` para `servidor_drive.py` (gerenciado por `systemd` em `deploy/diogo-drive.service`).

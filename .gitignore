@@ -11,7 +11,11 @@
  yarn-error.log*
  pnpm-debug.log*
  
- # Node
+ # Python
+__pycache__/
+*.py[cod]
+
+# Node
  node_modules/
  
  # Build outputs

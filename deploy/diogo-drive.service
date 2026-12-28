@@ -1,0 +1,19 @@
+[Unit]
+Description=Diogo.mat.br - Sincronizador de arquivos do Google Drive
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=www-data
+Group=www-data
+WorkingDirectory=/var/www/diogo
+ExecStart=/usr/bin/python3 /var/www/diogo/servidor_drive.py
+Environment="HOST=127.0.0.1"
+Environment="PORT=9007"
+Environment="CACHE_TTL=30"
+Restart=always
+RestartSec=3
+
+[Install]
+WantedBy=multi-user.target
