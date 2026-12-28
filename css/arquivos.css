@@ -1,8 +1,9 @@
 /* Página de arquivos */
 .topo { display: grid; justify-items: center; gap: 4px; padding-top: 24px; }
-.voltar-topo { justify-self: start; margin-bottom: 20px; padding: 0 16px; }
+.voltar-topo { position: fixed; top: 16px; left: 16px; z-index: 10; width: 48px; padding: 0; }
 .trilha { margin: 0; color: var(--text-secondary); font-weight: 600; }
 .topo h1 { font-size: clamp(1.9rem, 8vw, 2.6rem); }
+@media (max-width: 720px) { .topo { padding-top: 72px; } }
 .grade .arquivos { max-height: none; overflow: visible; }
 .grade .arquivos a { background: var(--bg-surface); border-color: var(--border-subtle); }
 .grade .arquivos a:hover { background: var(--accent-glow); border-color: var(--border-accent); }
